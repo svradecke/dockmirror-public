@@ -2,8 +2,8 @@
 # Baut build/DockMirror.app
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION=1.0
-BUILD=2   # vor jeder Veröffentlichung um eins erhöhen
+VERSION=1.0.1
+BUILD=3   # vor jeder Veröffentlichung um eins erhöhen
 swift build -c release
 APP=build/DockMirror.app
 rm -rf "$APP"

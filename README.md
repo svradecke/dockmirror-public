@@ -1,6 +1,6 @@
 # DockMirror
 
-Zeigt dein macOS-Dock auf jedem Bildschirm, der gerade keins hat. Das echte Dock wird nur gelesen, nie verändert.
+Zeigt dein macOS-Dock auf jedem Bildschirm, der gerade keins hat. Das echte Dock wird nur gelesen, nie verändert. Im Vollbild verschwindet die Kopie.
 
 *Shows your macOS Dock on every display that currently has none. Free, open source, English and German: <https://fu-sion.info/dockmirror/en/>*
 

@@ -4,6 +4,7 @@ import AppKit
 /// Zuordnung und Wechsel sind nicht öffentlich dokumentiert; fehlen die Aufrufe, bleibt es bei den Fenstern des aktuellen Space.
 enum SpaceWindows {
     private typealias MainConnection = @convention(c) () -> Int32
+    private typealias CopyDisplaySpaces = @convention(c) (Int32) -> Unmanaged<CFArray>?
     private typealias CopySpaces = @convention(c) (Int32, Int32, CFArray) -> Unmanaged<CFArray>?
     private typealias ProcessForPID = @convention(c) (pid_t, UnsafeMutablePointer<ProcessSerialNumber>) -> OSStatus
     private typealias SetFront = @convention(c) (UnsafeMutablePointer<ProcessSerialNumber>, CGWindowID, UInt32) -> Int32
@@ -15,6 +16,7 @@ enum SpaceWindows {
         dlsym(UnsafeMutableRawPointer(bitPattern: -2), name).map { unsafeBitCast($0, to: type) }
     }
     private static let mainConnection = function("CGSMainConnectionID", as: MainConnection.self)
+    private static let copyDisplaySpaces = function("CGSCopyManagedDisplaySpaces", as: CopyDisplaySpaces.self)
     private static let copySpaces = function("CGSCopySpacesForWindows", as: CopySpaces.self)
     private static let processForPID = function("GetProcessForPID", as: ProcessForPID.self)
     private static let setFront = function("_SLPSSetFrontProcessWithOptions", as: SetFront.self)
@@ -47,6 +49,15 @@ enum SpaceWindows {
             return
         }
         NSRunningApplication(processIdentifier: pid)?.activate()
+    }
+
+    /// Kennungen der Bildschirme, die gerade eine App im Vollbild oder in Split View zeigen.
+    static func fullScreenDisplays() -> Set<String> {
+        guard let mainConnection, let copyDisplaySpaces,
+              let displays = copyDisplaySpaces(mainConnection())?.takeRetainedValue() as? [[String: Any]] else { return [] }
+        return Set(displays.compactMap { display in
+            (display["Current Space"] as? [String: Any])?["type"] as? Int == 4 ? display["Display Identifier"] as? String : nil
+        })
     }
 
     /// ScreenCaptureKit scheitert bei Fenstern im Vollbild, die gerade nicht zu sehen sind.

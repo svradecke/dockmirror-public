@@ -311,4 +311,18 @@ final class DockBuilderTests: XCTestCase {
         XCTAssertEqual(try files.contentsOfDirectory(atPath: open.path), [])
         XCTAssertEqual(try files.contentsOfDirectory(atPath: mixed.path).sorted(), ["1", "2"])
     }
+
+    func testFindsScreenOfRealDock() {
+        let mac = CGRect(x: 0, y: 0, width: 1512, height: 982), left = CGRect(x: -3008, y: 0, width: 3008, height: 1692)
+        let above = CGRect(x: 0, y: 982, width: 1512, height: 982)
+        func owner(_ dock: CGRect, _ orientation: DockOrientation = .bottom) -> Int? {
+            DockSource.owner(of: dock, screens: [mac, left, above], orientation)
+        }
+        XCTAssertEqual(owner(CGRect(x: 20, y: 4, width: 1470, height: 45)), 0)
+        XCTAssertEqual(owner(CGRect(x: 20, y: -50, width: 1470, height: 45)), 0)  // im Vollbild versteckt
+        XCTAssertEqual(owner(CGRect(x: -2300, y: 4, width: 1600, height: 45)), 1)
+        XCTAssertEqual(owner(CGRect(x: 20, y: 932, width: 1470, height: 45)), 2)  // versteckt, liegt schon im unteren Bildschirm
+        XCTAssertEqual(owner(CGRect(x: -3004, y: 100, width: 45, height: 1400), .left), 1)
+        XCTAssertNil(owner(CGRect(x: 20, y: 400, width: 1470, height: 45)))
+    }
 }

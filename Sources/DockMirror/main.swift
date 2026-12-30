@@ -52,12 +52,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                      NSWorkspace.didActivateApplicationNotification, NSWorkspace.didWakeNotification] {
             workspace.addObserver(self, selector: #selector(refresh), name: name, object: nil)
         }
+        workspace.addObserver(self, selector: #selector(spaceChanged), name: NSWorkspace.activeSpaceDidChangeNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(refresh),
                                                name: NSApplication.didChangeScreenParametersNotification, object: nil)
         // Für Dock-Einstellungen und Papierkorb gibt es keine öffentliche Benachrichtigung.
         timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(refresh), userInfo: nil, repeats: true)
         timer?.tolerance = 0.5
         refresh()
+    }
+
+    /// macOS meldet den Wechsel, bevor er abgeschlossen ist.
+    @objc private func spaceChanged() {
+        for delay in [0, 0.3, 0.8] { DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in self?.refresh() } }
     }
 
     @objc private func refresh() {
