@@ -142,7 +142,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(ActionItem(L("Nach Updates suchen …", "Check for Updates…")) { Updater.shared.check() })
             menu.addItem(updateItem)
         }
-        menu.addItem(ActionItem(L("Hilfe", "Help")) { NSWorkspace.shared.open(About.help) })
+        menu.addItem(ActionItem(L("DockMirror-Hilfe", "DockMirror Help")) { HelpWindow.show() })
         menu.addItem(ActionItem(L("Lizenzen", "Licenses")) { About.showLicenses() })
         menu.addItem(ActionItem(L("Über DockMirror", "About DockMirror")) { About.show() })
         menu.addItem(.separator())
@@ -185,4 +185,5 @@ let app = NSApplication.shared
 let delegate = AppDelegate()
 app.delegate = delegate
 app.setActivationPolicy(.accessory)
+app.mainMenu = HelpWindow.shortcutMenu()
 app.run()

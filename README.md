@@ -4,6 +4,8 @@ Zeigt dein macOS-Dock auf jedem Bildschirm, der gerade keins hat. Das echte Dock
 
 *Shows your macOS Dock on every display that currently has none. Free, open source, English and German: <https://fu-sion.info/dockmirror/en/>*
 
+Die Hilfe steht in der App: Symbol in der Menüleiste, „DockMirror-Hilfe“.
+
 **Download, Hilfe, Datenschutz und Nutzungsbedingungen:** <https://fu-sion.info/dockmirror/> – kostenlos, von Apple beglaubigt. Benötigt macOS 26 oder neuer und einen Mac mit Apple-Chip.
 
 Badges und abgelegte (minimierte) Fenster brauchen die Freigabe „Bedienungshilfen“, Miniaturbilder der Fenster zusätzlich „Bildschirmaufnahme“.

@@ -325,4 +325,24 @@ final class DockBuilderTests: XCTestCase {
         XCTAssertEqual(owner(CGRect(x: -3004, y: 100, width: 45, height: 1400), .left), 1)
         XCTAssertNil(owner(CGRect(x: 20, y: 400, width: 1470, height: 45)))
     }
+
+    func testHelpTopics() {
+        let topics = HelpContent.topics(updates: true)
+        XCTAssertEqual(Set(topics.map(\.id)).count, topics.count)
+        XCTAssertFalse(HelpContent.topics(updates: false).contains { $0.id == "updates" })
+        for topic in topics {
+            XCTAssertNotNil(NSImage(systemSymbolName: topic.symbol, accessibilityDescription: nil), topic.symbol)
+            for text in topic.paragraphs {
+                let shown = HelpView.markdown(text)
+                XCTAssertFalse(String(shown.characters).contains("**") || String(shown.characters).contains("]("), text)
+                XCTAssertEqual(shown.runs.filter { $0.link != nil }.count, text.components(separatedBy: "](").count - 1, text)
+            }
+        }
+        // Suche: mehrere Wörter, ohne Rücksicht auf Groß- und Kleinschreibung, auch über Fettdruck hinweg
+        XCTAssertEqual(topics.filter { $0.matches("PARTIAL dockmirror") }.map(\.id), ["trouble"])
+        XCTAssertTrue(topics.filter { $0.matches("gibtesnicht") }.isEmpty)
+        XCTAssertEqual(topics.filter { $0.matches(" ") }.count, topics.count)
+        XCTAssertTrue(HelpView.isHeading("**A**"))
+        XCTAssertFalse(HelpView.isHeading("**A:** b **C**"))
+    }
 }
