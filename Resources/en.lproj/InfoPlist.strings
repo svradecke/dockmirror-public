@@ -1,0 +1,5 @@
+"NSAppleEventsUsageDescription" = "Empties the Trash via the Finder when you choose it in the menu.";
+"NSDownloadsFolderUsageDescription" = "Shows the contents of the folder in your Dock.";
+"NSDocumentsFolderUsageDescription" = "Shows the contents of the folder in your Dock.";
+"NSDesktopFolderUsageDescription" = "Shows the contents of the folder in your Dock.";
+"NSRemovableVolumesUsageDescription" = "Shows the contents of the folder in your Dock.";

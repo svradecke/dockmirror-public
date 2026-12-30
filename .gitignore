@@ -1,0 +1,14 @@
+.build/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+.env
+*.p8
+.dist/
+*.zip
+.claude/
+*.p12
+*.pem
+*.key

@@ -1,0 +1,5 @@
+"NSAppleEventsUsageDescription" = "Leert den Papierkorb über den Finder, wenn du es im Menü auswählst.";
+"NSDownloadsFolderUsageDescription" = "Zeigt den Inhalt des Ordners aus deinem Dock.";
+"NSDocumentsFolderUsageDescription" = "Zeigt den Inhalt des Ordners aus deinem Dock.";
+"NSDesktopFolderUsageDescription" = "Zeigt den Inhalt des Ordners aus deinem Dock.";
+"NSRemovableVolumesUsageDescription" = "Zeigt den Inhalt des Ordners aus deinem Dock.";
